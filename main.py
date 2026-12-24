@@ -1,6 +1,6 @@
 import os
-os.environ["NUMBA_DISABLE_JIT"] = "1"
 import webbrowser
+
 
 from PySide6.QtWidgets import QMainWindow, QApplication, QMessageBox
 from PySide6.QtCore import QThread, Signal as QtSignal

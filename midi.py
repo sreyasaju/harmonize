@@ -1,5 +1,4 @@
 import os
-os.environ["NUMBA_DISABLE_JIT"] = "1"
 
 import librosa
 import numpy as np
@@ -43,7 +42,6 @@ def convert_to_midi(wave_output_file, midi_output, silence_threshold=-40.0):
         except Exception as pyin_error:
             print(f"ERROR in librosa.pyin: {pyin_error}")
             print(f"Signal shape: {signal.shape}, SR: {sr}")
-            print(f"NUMBA_DISABLE_JIT env var: {os.environ.get('NUMBA_DISABLE_JIT', 'NOT SET')}")
             raise
         
         midi_file = MidiFile()
