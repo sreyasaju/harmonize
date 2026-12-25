@@ -336,13 +336,16 @@ def render_midi_to_wav(midi_path, soundfont_path=SOUNDFONT_PATH, gain=3.0):
     tmp = tempfile.NamedTemporaryFile(suffix=".wav", delete=False)
     tmp.close()
     # Ensure fluidsynth is available
-    if shutil.which("fluidsynth") is None:
+    fluidsynth = shutil.which("fluidsynth")
+    if fluidsynth is None and os.path.exists("/opt/homebrew/bin/fluidsynth"):
+        fluidsynth = "/opt/homebrew/bin/fluidsynth"
+    if fluidsynth is None:
         print("fluidsynth not found; please install fluidsynth to render MIDI.")
         return None
 
     try:
         subprocess.run([
-            "fluidsynth",
+            fluidsynth,
             "-ni",
             "-g", str(gain),          # gain — default is 0.2, so 3.0 is much louder
             "-F", tmp.name,
