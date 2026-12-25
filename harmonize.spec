@@ -90,4 +90,7 @@ app = BUNDLE(
     exe,
     name="harmonize.app",
     bundle_identifier="com.sreyasaju.harmonize",
+    info_plist={
+        "NSMicrophoneUsageDescription": "Harmonize records your voice to convert it to MIDI.",
+    },
 )
